@@ -11,6 +11,7 @@
 | [`swarm-cr`](./swarm-cr/SKILL.md) | 用蜂群（Swarm）多模型完成代码审阅（CR）、修复与复核闭环、免 PR 本地合并、重启受影响服务并推送 GitHub |
 | [`daily-knowledge`](./daily-knowledge/SKILL.md) | 将对话中有价值的讨论提炼为结构化知识点卡片与自测题，沉淀到本地 Obsidian 知识库 |
 | [`frontend-english-interview`](./frontend-english-interview/SKILL.md) | 英语技术面试练习与模拟面试教练（Day 1-14 口语训练与表达打磨） |
+| [`worktree-cleaner`](./worktree-cleaner/SKILL.md) | 盘点当前仓库的 Git Worktree，按风险分类取证并在用户确认后安全清理与校验 |
 
 ## 使用方式
 

@@ -42,13 +42,18 @@ description: >-
    - 运行健康检查、启动日志核查及核心接口/功能验证，确保服务稳定可用。
 4. **推送 GitHub**：
    - 确认构建、测试与服务验证全部通过后，直接执行 `git push origin <branch>` 推送至 GitHub（**严禁使用 `--force` 强推**）。
+5. **清理已完成合并的 Worktree**（仅当本次在独立 linked worktree 中开发时）：
+   - 严禁删除主仓库 worktree；若当前目录仍在待删 worktree 内，先切回主仓库目录。
+   - 确认该 worktree 工作区干净（无未提交/未跟踪改动）、分支内容已合入 `main` 且无其他活跃进程占用后，在主仓库目录执行 `git worktree remove <worktree_path>`（不使用 `--force`；若遇阻则暂停并向 `@coordinator` / 用户汇报）。
+   - 移除 worktree 后，可使用 `git branch -d <branch>` 安全清理已合入的本地特性分支。
 
 ## 四、收尾汇报
 
-1. `fixer` 完成合并、服务验证与推送后，在消息板发送 `@coordinator [done] ...` 汇报结果。
+1. `fixer` 完成合并、服务验证、推送及 worktree 清理后，在消息板发送 `@coordinator [done] ...` 汇报结果。
 2. 协调者在消息板发送一条**不含 `@`** 的 `[done] <摘要>`，让 `monitor` 自动静默退出。
 3. 协调者向用户汇报完整结论，包含：
    - CR 问题分级与修复摘要
    - 合并后的目标分支与 commit SHA
    - 受影响服务重启与健康检查状态
    - GitHub 推送结果
+   - 已清理的 worktree 路径与分支（若适用）
